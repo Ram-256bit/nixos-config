@@ -303,6 +303,7 @@
 
         marksman
         rust-analyzer
+        tree-sitter
         nixfmt
         vscode-langservers-extracted
 
