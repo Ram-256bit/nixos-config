@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   #   # Home Manager needs a bit of information about you and the
@@ -21,8 +21,6 @@
       name = "Bibata-Modern-Classic";
       package = pkgs.bibata-cursors;
     };
-    gtk3.extraConfig.gtk-cursor-theme-name = "Bibata-Modern-Classic";
-    gtk4.extraConfig.gtk-cursor-theme-name = "Bibata-Modern-Classic";
   };
 
   home.pointerCursor = {
@@ -57,13 +55,6 @@
   #     gtk-theme = "adw-gtk3-dark";
   #   };
   # };
-
-  home.sessionVariables = {
-    QT_QPA_PLATFORMTHEME = "qt5ct";
-    # QT_STYLE_OVERRIDE = "breeze";
-    XCURSOR_THEME = "Bibata-Modern-Classic";
-    # XCURSOR_SIZE = "24"; # Optional size
-  };
 
   #
   #   # This value determines the Home Manager release that your

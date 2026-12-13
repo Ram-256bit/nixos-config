@@ -148,10 +148,6 @@
     enable = true;
     wlr.enable = false;
     xdgOpenUsePortal = false;
-    extraPortals = [
-      pkgs.xdg-desktop-portal-hyprland
-      pkgs.xdg-desktop-portal-gtk
-    ];
   };
 
   # Configure keymap in X11
@@ -220,6 +216,7 @@
         firefox
         networkmanager_dmenu
         mpv
+        playerctl
         libqalculate
         jq
         poppler
@@ -252,7 +249,6 @@
         grimblast
         hyprpolkitagent
         lazygit
-        keyd
         # nextcloud-client
         qbittorrent
         wlogout
@@ -263,11 +259,13 @@
         tree
         # fm
 
+        codex
         # kdePackages.kdenlive
         libheif
 
         scrcpy
         swaynotificationcenter
+        pavucontrol
         postman
         rofi
         onlyoffice-desktopeditors
@@ -291,7 +289,6 @@
         aria2
         yt-dlp
         ani-skip
-        gnupatch
 
         stylua
         ripgrep
@@ -327,7 +324,6 @@
         mullvad-browser
         powertop
         wl-clipboard
-        adwaita-icon-theme
         # libsForQt5.qt5.qtquickcontrols2
         # libsForQt5.qt5.qtgraphicaleffects
         # libsForQt5.qt5.qtsvg
@@ -351,12 +347,13 @@
         lua-language-server
 
         bruno
-        poetry
       ]
       ++ [
-        inputs.zen-browser.packages."${system}".default
+        inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
         pkgsUnstable.freefilesync
-
+        pkgsUnstable.devin-desktop
+        pkgsUnstable.opencode
+        pkgsUnstable.opencode-desktop
       ];
   };
 
@@ -388,19 +385,16 @@
       qt5.qtwayland
       qt6.qtwayland
       libnotify
-      xdg-desktop-portal-gtk
-      xdg-desktop-portal-wlr
       # linuxKernel.packages.linux_libre.perf
       # linuxKernel.packages.linux_libre.cpupower
       perf
-      linuxKernel.packages.linux_6_12.cpupower
+      config.boot.kernelPackages.cpupower
       linux-wifi-hotspot
       # ghostty
       # wgcf
 
       # auto-cpufreq
       libva
-      intel-media-driver # for newer Intel GPUs (UHD)
       libva-vdpau-driver
       libvdpau-va-gl
       docker-compose
@@ -450,6 +444,7 @@
   services.mysql = {
     enable = true;
     package = pkgs.mariadb;
+    settings.mysqld.bind-address = "127.0.0.1,::1";
   };
 
   # services.xserver.videoDrivers = [
@@ -526,8 +521,6 @@
 
   # services.tlp.enable = true;
   services.power-profiles-daemon.enable = false; # Default is true, it conflicts with tlp
-
-  services.cpupower-gui.enable = true;
 
   services.auto-cpufreq.enable = true;
 
