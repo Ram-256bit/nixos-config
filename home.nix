@@ -26,7 +26,7 @@
   };
 
   home.pointerCursor = {
-    # enable = true;
+    enable = true;
     gtk.enable = true;
     package = pkgs.bibata-cursors; # or any cursor package you prefer
     name = "Bibata-Modern-Classic"; # the cursor theme name

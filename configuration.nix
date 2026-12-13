@@ -328,9 +328,9 @@
         powertop
         wl-clipboard
         adwaita-icon-theme
-        libsForQt5.qt5.qtquickcontrols2
-        libsForQt5.qt5.qtgraphicaleffects
-        libsForQt5.qt5.qtsvg
+        # libsForQt5.qt5.qtquickcontrols2
+        # libsForQt5.qt5.qtgraphicaleffects
+        # libsForQt5.qt5.qtsvg
         # telegram-desktop
         # libreoffice-qt6-fresh
         go
