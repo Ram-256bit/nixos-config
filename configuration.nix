@@ -501,6 +501,7 @@
   services.keyd.enable = true;
 
   programs.zsh.enable = true;
+  programs.zsh.enableGlobalCompInit = false;
   programs.zsh.ohMyZsh.enable = true;
 
   # Install firefox.
