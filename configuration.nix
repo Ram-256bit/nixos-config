@@ -352,7 +352,6 @@
       ++ [
         inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
         pkgsUnstable.freefilesync
-        pkgsUnstable.devin-desktop
         pkgsUnstable.opencode
         pkgsUnstable.opencode-desktop
       ];
